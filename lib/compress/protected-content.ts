@@ -68,12 +68,14 @@ export function appendProtectedPromptInfo(
 
         const message = searchContext.rawMessagesById.get(messageId)
         if (!message) continue
-        if (message.info.role !== "user") continue
+        const role = message.info.role
+        if (role !== "user" && role !== "assistant") continue
         if (isIgnoredUserMessage(message)) continue
 
         const parts = Array.isArray(message.parts) ? message.parts : []
         for (const part of parts) {
             if (part.type !== "text" || typeof part.text !== "string") continue
+            if (role === "assistant" && (part.ignored || part.synthetic)) continue
 
             protectedTexts.push(...extractProtectedPromptInfo(part.text))
         }

@@ -241,7 +241,7 @@
                 "protectTags": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Preserve text wrapped in <protect>...</protect> when compressed"
+                    "description": "Preserve <protect>...</protect> content in user messages and visible assistant replies during compression"
                 },
                 "protectUserMessages": {
                     "type": "boolean",
